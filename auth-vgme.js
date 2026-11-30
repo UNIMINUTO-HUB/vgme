@@ -69,7 +69,7 @@
       .vgme-auth-logo{display:block;width:100%;height:auto;max-height:240px;object-fit:contain;margin:0 auto}
       .vgme-auth-card h2{margin:0 0 7px;color:#fff;font-size:26px;line-height:1.12;font-weight:800}
       .vgme-auth-card p{margin:0 0 20px;color:#b9c6d9;font-size:12.5px;line-height:1.55}
-      .vgme-auth-card input{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;border-radius:8px;padding:13px 14px;outline:none;text-align:center;font-size:14px}
+      .vgme-auth-card input{width:100%;box-sizing:border-box;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;border-radius:8px;padding:13px 14px;outline:none;text-align:center;font-size:16px}
       .vgme-auth-card input:focus{border-color:#ffc800;box-shadow:0 0 0 3px rgba(255,200,0,.08)}
       .vgme-auth-card button{width:100%;margin-top:10px;border:0;border-radius:8px;padding:12px 14px;background:#ffc800;color:#07172f;font-size:13px;font-weight:800;cursor:pointer}
       .vgme-auth-error{height:18px;margin-top:9px;color:#f4aaaa;font-size:11.5px}
