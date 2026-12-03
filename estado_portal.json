@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-03T15:20:47-05:00",
+ "actualizado": "2026-12-03T15:27:20-05:00",
  "archivos": {
   "Analisis_Contactabilidad_SENA.html": {
    "bytes": 160271,
@@ -116,6 +116,10 @@
   "SNIES_Rectorias_2025.html": {
    "bytes": 10482899,
    "publicado": "2026-11-27T09:09:35-05:00"
+  },
+  "Seguimiento_Descuentos.html": {
+   "bytes": 4621441,
+   "publicado": "2026-12-03T15:27:20-05:00"
   },
   "Tablero_Coordinadores_Contact_Center.html": {
    "bytes": 200896,
