@@ -292,6 +292,42 @@ section{padding:80px 0}.chap{padding:60px 0;border-top:0}
 @media (max-width:1100px){.pg.wide{left:0;transform:none;width:auto;grid-template-columns:1fr}.pg.wide .pside{display:none}}
 .sepL{border-left:1px solid #c9d3e2!important;margin-left:6px}.sepR{border-right:1px solid #c9d3e2!important;margin-right:6px}
 .pc.sepL,.pc.sepR{border-bottom:0}
+.rk-wrap{overflow-x:auto;margin-top:6px}
+.rk{width:100%;border-collapse:collapse;font-size:13.5px;min-width:860px}
+.rk th{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.rk th:first-child,.rk td:first-child{text-align:left}
+.rk td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rk td b{font-weight:800;color:var(--ink)}
+.rk td small{display:block;font-size:11px;font-weight:700}
+.rk td small.up{color:var(--good)}.rk td small.down{color:var(--bad)}.rk td small.flat{color:var(--muted)}
+.rk td.nm{font-weight:700;color:var(--ink)}
+.rk .rkbar{height:6px;border-radius:4px;background:var(--cur);margin-top:5px;margin-left:auto;transition:width 1s ease}
+.rk tr.sin td{color:var(--muted);background:#f6f8fb}
+.rk tr.sin td.nm{font-weight:600;font-style:italic}
+.rk tr.tot td{border-top:2px solid var(--ink2);border-bottom:0;font-weight:800;background:#fff}
+.rk th.sort{cursor:pointer}.rk th.sort.on{color:var(--ink)}
+#hoja2{padding-top:70px}
+#hoja2 .chap{padding:60px 0 40px}
+#hoja2 .chap+.chap{padding-top:40px}
+.hm{width:100%;border-collapse:separate;border-spacing:3px;font-size:13.5px;min-width:900px}
+.hm th{font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:center;padding:6px 8px;white-space:nowrap}
+.hm th:first-child,.hm td:first-child{text-align:left}
+.hm td{padding:9px 10px;text-align:center;border-radius:6px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hm td b{display:block;font:800 15px Archivo,sans-serif;color:var(--ink)}
+.hm td small{font-size:11px;font-weight:700;color:var(--ink2)}
+.hm td.nm{font-weight:700;color:var(--ink);background:none}
+.hm td.vol{background:none;text-align:right}
+.hm tr.tot td{background:#e8edf5!important;font-weight:800}
+.hm-leg{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-top:12px}
+.hm-leg i{display:inline-block;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,rgba(192,57,43,.55),rgba(255,255,255,1),rgba(15,138,108,.55))}
+.cmp-sel{font:700 15px Archivo,sans-serif;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+.stk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 16px;align-items:center;margin:6px 0 22px}
+.stk .lb{font-size:12.5px;font-weight:700;color:var(--ink2)}.stk .lb small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.stk .bar2{display:flex;height:30px;border-radius:7px;overflow:hidden;background:#eef2f7}
+.stk .bar2.old{height:12px;opacity:.55}
+.stk .bar2 span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:11.5px;font-weight:800;white-space:nowrap;overflow:hidden;transition:flex-grow 1s ease}
+.stk-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:14px}
+.stk-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 .fnote{margin:14px 0 0;font-size:13px;line-height:1.55;color:var(--muted);max-width:980px}.fnote b{color:var(--ink2)}
 
 /* ===== celular ===== */
@@ -379,19 +415,22 @@ section{padding:80px 0}.chap{padding:60px 0;border-top:0}
 <div class="topbar">
   <b>VGME · Funnels</b><span class="brandtxt" style="color:#9fb1cc;font-size:12px" id="metaGen"></span>
   <span class="sp"></span>
+  <div class="ctl" id="gHoja"><div class="seg" id="fHoja"><button data-h="1" class="on">Funnels</button><button data-h="2">Rectorías</button></div></div>
   <div class="ctl">Año <select id="fAnio"></select></div>
   <div class="ctl" id="gAjuste">Base S1/Q1 <div class="seg" id="fAjuste"><button data-v="1" class="on">Ajustada</button><button data-v="0">Real</button></div></div>
   <a href="VGME_Index.html">← Portal</a>
 </div>
 <nav class="dots" id="dots"></nav>
 <main id="story"></main>
+<main id="hoja2" style="display:none"></main>
 
 <script>
-const DATA = {"meta":{"generado":"2026-12-14T08:59:06","fuente":"SQL · (localdb)\\MiInstancia · Funnels_Comercial_2027 + Funnels_Marketing_2027","anios":[2026,2027],"alertas":["Comercial 2026: 45.915 leads y 1.894 matrículas de rectorías quedan fuera de los funnels S1/Q1.","Comercial 2027: 63.463 leads y 2.728 matrículas de rectorías quedan fuera de los funnels S1/Q1."]},"cfg":{"orden_canales":["Pagado","Orgánico","Cosecha","Acciones en Territorio","ATL+BTL","Otros"],"nombre_corto_canal":{"Acciones en Territorio":"Territorio"},"funnels_marketing":[{"id":"mk_total","nombre":"Marketing total","desc":"Funnel general de Marketing (todos los canales)","tipos":["*"]},{"id":"mk_pagado","nombre":"Pagado","desc":"Funnel de leads pagos","tipos":["Pagado"],"desglose":true},{"id":"mk_organico","nombre":"Orgánico","desc":"Leads orgánicos de la consulta de marketing","tipos":["Orgánico"]},{"id":"mk_pag_org","nombre":"Pagado + Orgánico","desc":"Funnel combinado de leads pagos y orgánicos","tipos":["Pagado","Orgánico"]},{"id":"mk_cosecha","nombre":"Cosecha","desc":"Funnel total de leads de cosechas","tipos":["Cosecha"],"desglose":true},{"id":"mk_org_cos","nombre":"Orgánico + Cosecha","desc":"Leads orgánicos y de cosechas","tipos":["Orgánico","Cosecha"]},{"id":"mk_territorio","nombre":"Acciones en Territorio","desc":"Leads de acciones en territorio","tipos":["Acciones en Territorio"]},{"id":"mk_atl","nombre":"ATL+BTL","desc":"Leads de ATL+BTL","tipos":["ATL+BTL"]},{"id":"mk_terr_atl","nombre":"Territorio + ATL+BTL","desc":"Acciones en territorio y ATL+BTL","tipos":["Acciones en Territorio","ATL+BTL"]},{"id":"mk_otros","nombre":"Otros canales","desc":"Funnel de leads de otros canales","tipos":["Otros"]}],"funnels_comercial":[{"id":"co_contact","nombre":"Contact center","desc":"Todos los leads entregados al centro de contacto","gestor":"Contact","desglose":true},{"id":"co_rectorias","nombre":"Rectorías","desc":"Leads entregados a rectorías dentro de los funnels S1/Q1","gestor":"Rectorías","desglose":true,"excluir":["Fuera"]},{"id":"co_rect_fuera","nombre":"Rectorías · fuera de funnel","desc":"Leads de rectorías sin periodo de funnel del año (sin periodo, Otros o de otros años)","gestor":"Rectorías","asignado":"Fuera"}],"asignacion_comercial":{"_nota":"Primero: 'P año' del mismo año => P (S1, Q1, S2, Q3...). Si no, se busca el periodo en la tabla del gestor; '{a-1}' = año anterior. '_vacio' = periodo nulo. '_resto' = todo lo demás.","Rectorías":{"_resto":"Fuera"},"_default":{"Otros":"Q1","S1 {a-1}":"Q1","S2 {a-2}":"Q1","_vacio":"S1","_resto":"S1"}},"reparto_base":{"activo":true,"nota":"Medida temporal: Q1 2026 no se cargó bien. Se reparte el total del año base entre S1 y Q1 con la mezcla S1/Q1 del año actual más un ajuste manual (pp).","anio_base":2026,"reglas":[{"origen":"marketing","tipo":"Pagado","ajuste_s1":0.06,"etapas":["l"]},{"origen":"comercial","gestor":"Contact","ajuste_s1":-0.02,"etapas":["l","i","a","m"],"universo":"todo"},{"origen":"comercial","gestor":"Rectorías","ajuste_s1":-0.2,"etapas":["l"]}]},"inversion":{"_nota":"Opcional, en pesos, por año y Tipo_Funnel. Si hay datos, el panorama muestra costo por lead y por matrícula.","2026":{},"2027":{}}},"mk":{"cols":["y","tipo","per","seg","l","i","a","m"],"rows":[[2026,"ATL+BTL","","",1412,853,690,322],[2026,"Acciones en Territorio","","",43444,2851,2420,1253],[2026,"Cosecha","Q1 2026","Q1",528,519,411,173],[2026,"Cosecha","S1 2026","S1",1104,1081,901,430],[2026,"Orgánico","","",8569,2035,1691,880],[2026,"Otros","","",2338,602,376,207],[2026,"Pagado","Otros","Otros",2814,17,16,0],[2026,"Pagado","Q1 2026","Q1",100,91,79,48],[2026,"Pagado","S1 2026","S1",94073,742,585,254],[2027,"ATL+BTL","","",1758,934,774,350],[2027,"Acciones en Territorio","","",50670,3907,3308,1662],[2027,"Cosecha","Q1 2027","Q1",367,359,290,131],[2027,"Cosecha","S1 2027","S1",1024,997,846,365],[2027,"Orgánico","","",10759,2156,1826,952],[2027,"Otros","","",2137,344,156,63],[2027,"Pagado","Otros","Otros",1372,4,4,0],[2027,"Pagado","Q1 2027","Q1",18536,340,304,128],[2027,"Pagado","S1 2027","S1",69371,1545,1253,544]]},"co":{"cols":["y","per","gestor","f","l","i","a","m"],"rows":[[2026,"","Contact","S1",22997,1690,1422,768],[2026,"Otros","Contact","Q1",936,8,8,0],[2026,"Q1 2026","Contact","Q1",242,233,192,99],[2026,"Q3 2025","Contact","S1",501,0,0,0],[2026,"S1 2025","Contact","Q1",39,0,0,0],[2026,"S1 2026","Contact","S1",71453,736,596,279],[2026,"S2 2025","Contact","S1",536,0,0,0],[2026,"","Rectorías","Fuera",44037,4651,3755,1894],[2026,"Otros","Rectorías","Fuera",1878,9,8,0],[2026,"Q1 2026","Rectorías","Q1",387,378,299,123],[2026,"S1 2026","Rectorías","S1",32885,1088,891,406],[2027,"","Contact","S1",3150,781,637,299],[2027,"Otros","Contact","Q1",97,0,0,0],[2027,"Q1 2026","Contact","S1",1,0,0,0],[2027,"Q1 2027","Contact","Q1",11554,165,148,70],[2027,"Q2 2025","Contact","S1",1,0,0,0],[2027,"Q2 2026","Contact","S1",24,0,0,0],[2027,"Q3 2025","Contact","S1",1,0,0,0],[2027,"S1 2026","Contact","Q1",4,0,0,0],[2027,"S1 2027","Contact","S1",53568,1193,936,387],[2027,"S2 2025","Contact","Q1",3,0,0,0],[2027,"S2 2026","Contact","S1",46,0,0,0],[2027,"","Rectorías","Fuera",62188,6560,5427,2728],[2027,"Otros","Rectorías","Fuera",1275,4,4,0],[2027,"Q1 2027","Rectorías","Q1",8893,534,446,189],[2027,"S1 2027","Rectorías","S1",24379,1349,1163,522]]}};
+const DATA = {"meta":{"generado":"2026-12-14T15:50:28","fuente":"SQL · (localdb)\\MiInstancia · Funnels_Comercial_2027 + Funnels_Marketing_2027","anios":[2026,2027],"alertas":["Comercial 2026: 45.915 leads y 1.894 matrículas de rectorías quedan fuera de los funnels S1/Q1.","Comercial 2027: 63.463 leads y 2.728 matrículas de rectorías quedan fuera de los funnels S1/Q1."]},"cfg":{"orden_canales":["Pagado","Orgánico","Cosecha","Acciones en Territorio","ATL+BTL","Otros"],"nombre_corto_canal":{"Acciones en Territorio":"Territorio"},"funnels_marketing":[{"id":"mk_total","nombre":"Marketing total","desc":"Funnel general de Marketing (todos los canales)","tipos":["*"]},{"id":"mk_pagado","nombre":"Pagado","desc":"Funnel de leads pagos","tipos":["Pagado"],"desglose":true},{"id":"mk_organico","nombre":"Orgánico","desc":"Leads orgánicos de la consulta de marketing","tipos":["Orgánico"]},{"id":"mk_pag_org","nombre":"Pagado + Orgánico","desc":"Funnel combinado de leads pagos y orgánicos","tipos":["Pagado","Orgánico"]},{"id":"mk_cosecha","nombre":"Cosecha","desc":"Funnel total de leads de cosechas","tipos":["Cosecha"],"desglose":true},{"id":"mk_org_cos","nombre":"Orgánico + Cosecha","desc":"Leads orgánicos y de cosechas","tipos":["Orgánico","Cosecha"]},{"id":"mk_territorio","nombre":"Acciones en Territorio","desc":"Leads de acciones en territorio","tipos":["Acciones en Territorio"]},{"id":"mk_atl","nombre":"ATL+BTL","desc":"Leads de ATL+BTL","tipos":["ATL+BTL"]},{"id":"mk_terr_atl","nombre":"Territorio + ATL+BTL","desc":"Acciones en territorio y ATL+BTL","tipos":["Acciones en Territorio","ATL+BTL"]},{"id":"mk_otros","nombre":"Otros canales","desc":"Funnel de leads de otros canales","tipos":["Otros"]}],"funnels_comercial":[{"id":"co_contact","nombre":"Contact center","desc":"Todos los leads entregados al centro de contacto","gestor":"Contact","desglose":true},{"id":"co_rectorias","nombre":"Rectorías","desc":"Leads entregados a rectorías dentro de los funnels S1/Q1","gestor":"Rectorías","desglose":true,"excluir":["Fuera"]},{"id":"co_rect_fuera","nombre":"Rectorías · fuera de funnel","desc":"Leads de rectorías sin periodo de funnel del año (sin periodo, Otros o de otros años)","gestor":"Rectorías","asignado":"Fuera"}],"asignacion_comercial":{"_nota":"Primero: 'P año' del mismo año => P (S1, Q1, S2, Q3...). Si no, se busca el periodo en la tabla del gestor; '{a-1}' = año anterior. '_vacio' = periodo nulo. '_resto' = todo lo demás.","Rectorías":{"_resto":"Fuera"},"_default":{"Otros":"Q1","S1 {a-1}":"Q1","S2 {a-2}":"Q1","_vacio":"S1","_resto":"S1"}},"reparto_base":{"activo":true,"nota":"Medida temporal: Q1 2026 no se cargó bien. Se reparte el total del año base entre S1 y Q1 con la mezcla S1/Q1 del año actual más un ajuste manual (pp).","anio_base":2026,"reglas":[{"origen":"marketing","tipo":"Pagado","ajuste_s1":0.06,"etapas":["l"]},{"origen":"comercial","gestor":"Contact","ajuste_s1":-0.02,"etapas":["l","i","a","m"],"universo":"todo"},{"origen":"comercial","gestor":"Rectorías","ajuste_s1":-0.2,"etapas":["l"]}]},"inversion":{"_nota":"Opcional, en pesos, por año y Tipo_Funnel. Si hay datos, el panorama muestra costo por lead y por matrícula.","2026":{},"2027":{}}},"mk":{"cols":["y","tipo","per","seg","l","i","a","m"],"rows":[[2026,"ATL+BTL","","",1412,853,690,322],[2026,"Acciones en Territorio","","",43444,2851,2420,1253],[2026,"Cosecha","Q1 2026","Q1",528,519,411,173],[2026,"Cosecha","S1 2026","S1",1104,1081,901,430],[2026,"Orgánico","","",8569,2035,1691,880],[2026,"Otros","","",2338,602,376,207],[2026,"Pagado","Otros","Otros",2814,17,16,0],[2026,"Pagado","Q1 2026","Q1",100,91,79,48],[2026,"Pagado","S1 2026","S1",94073,742,585,254],[2027,"ATL+BTL","","",1758,934,774,350],[2027,"Acciones en Territorio","","",50670,3907,3308,1662],[2027,"Cosecha","Q1 2027","Q1",367,359,290,131],[2027,"Cosecha","S1 2027","S1",1024,997,846,365],[2027,"Orgánico","","",10759,2156,1826,952],[2027,"Otros","","",2137,344,156,63],[2027,"Pagado","Otros","Otros",1372,4,4,0],[2027,"Pagado","Q1 2027","Q1",18536,340,304,128],[2027,"Pagado","S1 2027","S1",69371,1545,1253,544]]},"co":{"cols":["y","per","gestor","f","l","i","a","m"],"rows":[[2026,"","Contact","S1",22997,1690,1422,768],[2026,"Otros","Contact","Q1",936,8,8,0],[2026,"Q1 2026","Contact","Q1",242,233,192,99],[2026,"Q3 2025","Contact","S1",501,0,0,0],[2026,"S1 2025","Contact","Q1",39,0,0,0],[2026,"S1 2026","Contact","S1",71453,736,596,279],[2026,"S2 2025","Contact","S1",536,0,0,0],[2026,"","Rectorías","Fuera",44037,4651,3755,1894],[2026,"Otros","Rectorías","Fuera",1878,9,8,0],[2026,"Q1 2026","Rectorías","Q1",387,378,299,123],[2026,"S1 2026","Rectorías","S1",32885,1088,891,406],[2027,"","Contact","S1",3150,781,637,299],[2027,"Otros","Contact","Q1",97,0,0,0],[2027,"Q1 2026","Contact","S1",1,0,0,0],[2027,"Q1 2027","Contact","Q1",11554,165,148,70],[2027,"Q2 2025","Contact","S1",1,0,0,0],[2027,"Q2 2026","Contact","S1",24,0,0,0],[2027,"Q3 2025","Contact","S1",1,0,0,0],[2027,"S1 2026","Contact","Q1",4,0,0,0],[2027,"S1 2027","Contact","S1",53568,1193,936,387],[2027,"S2 2025","Contact","Q1",3,0,0,0],[2027,"S2 2026","Contact","S1",46,0,0,0],[2027,"","Rectorías","Fuera",62188,6560,5427,2728],[2027,"Otros","Rectorías","Fuera",1275,4,4,0],[2027,"Q1 2027","Rectorías","Q1",8893,534,446,189],[2027,"S1 2027","Rectorías","S1",24379,1349,1163,522]]},"rk":{"cols":["y","tipo","rect","fuente","l","i","a","m"],"rows":[[2026,"ATL+BTL","Antioquia - Chocó",1,43,43,43,43],[2026,"ATL+BTL","Antioquia - Chocó",2,129,65,40,0],[2026,"Acciones en Territorio","Antioquia - Chocó",1,99,99,99,99],[2026,"Acciones en Territorio","Antioquia - Chocó",2,5298,134,88,0],[2026,"Cosecha","Antioquia - Chocó",1,65,65,65,65],[2026,"Cosecha","Antioquia - Chocó",2,133,127,89,0],[2026,"Orgánico","Antioquia - Chocó",1,100,100,100,100],[2026,"Orgánico","Antioquia - Chocó",2,169,155,108,0],[2026,"Otros","Antioquia - Chocó",1,16,16,16,16],[2026,"Otros","Antioquia - Chocó",2,23,23,18,0],[2026,"Pagado","Antioquia - Chocó",1,47,47,47,47],[2026,"Pagado","Antioquia - Chocó",2,4721,83,44,0],[2026,"ATL+BTL","Bogotá",1,128,128,128,128],[2026,"Acciones en Territorio","Bogotá",1,361,361,361,361],[2026,"Cosecha","Bogotá",1,271,271,271,271],[2026,"Orgánico","Bogotá",1,379,379,379,379],[2026,"Otros","Bogotá",1,101,101,101,101],[2026,"Pagado","Bogotá",1,82,82,82,82],[2026,"ATL+BTL","Caribe",1,9,9,9,9],[2026,"ATL+BTL","Caribe",2,28,28,25,0],[2026,"Acciones en Territorio","Caribe",1,72,72,72,72],[2026,"Acciones en Territorio","Caribe",2,199,160,153,0],[2026,"Cosecha","Caribe",1,20,20,20,20],[2026,"Cosecha","Caribe",2,77,76,70,0],[2026,"Orgánico","Caribe",1,32,32,32,32],[2026,"Orgánico","Caribe",2,92,78,70,0],[2026,"Otros","Caribe",1,5,5,5,5],[2026,"Otros","Caribe",2,14,13,9,0],[2026,"Pagado","Caribe",1,20,20,20,20],[2026,"Pagado","Caribe",2,55,35,26,0],[2026,"ATL+BTL","Centro Occidente",1,21,21,21,21],[2026,"ATL+BTL","Centro Occidente",2,31,31,24,0],[2026,"Acciones en Territorio","Centro Occidente",1,177,177,177,177],[2026,"Acciones en Territorio","Centro Occidente",2,189,162,149,0],[2026,"Cosecha","Centro Occidente",1,53,53,53,53],[2026,"Cosecha","Centro Occidente",2,63,61,53,0],[2026,"Orgánico","Centro Occidente",1,84,84,84,84],[2026,"Orgánico","Centro Occidente",2,84,69,58,0],[2026,"Otros","Centro Occidente",1,5,5,5,5],[2026,"Otros","Centro Occidente",2,16,15,14,0],[2026,"Pagado","Centro Occidente",1,21,21,21,21],[2026,"Pagado","Centro Occidente",2,50,39,32,0],[2026,"ATL+BTL","Cundinamarca Boyacá",1,42,42,42,42],[2026,"ATL+BTL","Cundinamarca Boyacá",2,318,300,205,0],[2026,"Acciones en Territorio","Cundinamarca Boyacá",1,174,174,174,174],[2026,"Acciones en Territorio","Cundinamarca Boyacá",2,834,707,477,0],[2026,"Cosecha","Cundinamarca Boyacá",1,68,68,68,68],[2026,"Cosecha","Cundinamarca Boyacá",2,576,559,371,0],[2026,"Orgánico","Cundinamarca Boyacá",1,115,115,115,115],[2026,"Orgánico","Cundinamarca Boyacá",2,770,679,458,0],[2026,"Otros","Cundinamarca Boyacá",1,36,36,36,36],[2026,"Otros","Cundinamarca Boyacá",2,167,156,99,0],[2026,"Pagado","Cundinamarca Boyacá",1,22,22,22,22],[2026,"Pagado","Cundinamarca Boyacá",2,315,253,173,0],[2026,"ATL+BTL","Orinoquía Amazonía",1,26,26,26,26],[2026,"ATL+BTL","Orinoquía Amazonía",2,87,82,59,0],[2026,"Acciones en Territorio","Orinoquía Amazonía",1,91,91,91,91],[2026,"Acciones en Territorio","Orinoquía Amazonía",2,294,256,161,0],[2026,"Cosecha","Orinoquía Amazonía",1,37,37,37,37],[2026,"Cosecha","Orinoquía Amazonía",2,130,127,86,0],[2026,"Orgánico","Orinoquía Amazonía",1,56,56,56,56],[2026,"Orgánico","Orinoquía Amazonía",2,150,119,81,0],[2026,"Otros","Orinoquía Amazonía",1,18,18,18,18],[2026,"Otros","Orinoquía Amazonía",2,36,31,22,0],[2026,"Pagado","Orinoquía Amazonía",1,33,33,33,33],[2026,"Pagado","Orinoquía Amazonía",2,130,115,88,0],[2026,"ATL+BTL","Santanderes",1,25,25,25,25],[2026,"Acciones en Territorio","Santanderes",1,81,81,81,81],[2026,"Cosecha","Santanderes",1,49,49,49,49],[2026,"Orgánico","Santanderes",1,47,47,47,47],[2026,"Otros","Santanderes",1,5,5,5,5],[2026,"Pagado","Santanderes",1,47,47,47,47],[2026,"ATL+BTL","Sin rectoría",3,471,0,0,0],[2026,"Acciones en Territorio","Sin rectoría",3,35160,0,0,0],[2026,"Orgánico","Sin rectoría",3,6358,1,0,0],[2026,"Otros","Sin rectoría",3,1866,148,0,0],[2026,"Pagado","Sin rectoría",3,91381,0,0,0],[2026,"ATL+BTL","Tolima Huila",1,28,28,28,28],[2026,"ATL+BTL","Tolima Huila",2,26,25,15,0],[2026,"Acciones en Territorio","Tolima Huila",1,197,197,197,197],[2026,"Acciones en Territorio","Tolima Huila",2,217,179,139,0],[2026,"Cosecha","Tolima Huila",1,40,40,40,40],[2026,"Cosecha","Tolima Huila",2,50,47,40,0],[2026,"Orgánico","Tolima Huila",1,67,67,67,67],[2026,"Orgánico","Tolima Huila",2,66,54,36,0],[2026,"Otros","Tolima Huila",1,21,21,21,21],[2026,"Otros","Tolima Huila",2,9,9,7,0],[2026,"Pagado","Tolima Huila",1,28,28,28,28],[2026,"Pagado","Tolima Huila",2,33,23,15,0],[2026,"Acciones en Territorio","Uniminuto Virtual",1,1,1,1,1],[2026,"Pagado","Uniminuto Virtual",1,2,2,2,2],[2027,"ATL+BTL","Antioquia - Chocó",1,47,47,47,47],[2027,"ATL+BTL","Antioquia - Chocó",2,128,72,54,0],[2027,"Acciones en Territorio","Antioquia - Chocó",1,190,190,190,190],[2027,"Acciones en Territorio","Antioquia - Chocó",2,525,221,193,0],[2027,"Cosecha","Antioquia - Chocó",1,53,53,53,53],[2027,"Cosecha","Antioquia - Chocó",2,99,95,80,0],[2027,"Orgánico","Antioquia - Chocó",1,110,110,110,110],[2027,"Orgánico","Antioquia - Chocó",2,201,121,85,0],[2027,"Otros","Antioquia - Chocó",1,9,9,9,9],[2027,"Otros","Antioquia - Chocó",2,19,19,15,0],[2027,"Pagado","Antioquia - Chocó",1,80,80,80,80],[2027,"Pagado","Antioquia - Chocó",2,372,182,136,0],[2027,"ATL+BTL","Bogotá",1,155,155,155,155],[2027,"ATL+BTL","Bogotá",2,453,257,166,0],[2027,"Acciones en Territorio","Bogotá",1,453,453,453,453],[2027,"Acciones en Territorio","Bogotá",2,1344,683,485,0],[2027,"Cosecha","Bogotá",1,246,246,246,246],[2027,"Cosecha","Bogotá",2,469,457,301,0],[2027,"Orgánico","Bogotá",1,447,447,447,447],[2027,"Orgánico","Bogotá",2,914,597,402,0],[2027,"Otros","Bogotá",1,30,30,30,30],[2027,"Otros","Bogotá",2,73,69,47,0],[2027,"Pagado","Bogotá",1,285,285,285,285],[2027,"Pagado","Bogotá",2,1186,580,408,0],[2027,"ATL+BTL","Caribe",1,10,10,10,10],[2027,"ATL+BTL","Caribe",2,80,46,33,0],[2027,"Acciones en Territorio","Caribe",1,58,58,58,58],[2027,"Acciones en Territorio","Caribe",2,270,147,131,0],[2027,"Cosecha","Caribe",1,21,21,21,21],[2027,"Cosecha","Caribe",2,47,47,42,0],[2027,"Orgánico","Caribe",1,37,37,37,37],[2027,"Orgánico","Caribe",2,121,75,57,0],[2027,"Otros","Caribe",1,2,2,2,2],[2027,"Otros","Caribe",2,6,6,6,0],[2027,"Pagado","Caribe",1,29,29,29,29],[2027,"Pagado","Caribe",2,132,73,59,0],[2027,"ATL+BTL","Centro Occidente",1,24,24,24,24],[2027,"ATL+BTL","Centro Occidente",2,73,25,22,0],[2027,"Acciones en Territorio","Centro Occidente",1,199,199,199,199],[2027,"Acciones en Territorio","Centro Occidente",2,409,182,140,0],[2027,"Cosecha","Centro Occidente",1,35,35,35,35],[2027,"Cosecha","Centro Occidente",2,54,53,44,0],[2027,"Orgánico","Centro Occidente",1,69,69,69,69],[2027,"Orgánico","Centro Occidente",2,139,78,69,0],[2027,"Otros","Centro Occidente",1,3,3,3,3],[2027,"Otros","Centro Occidente",2,4,4,4,0],[2027,"Pagado","Centro Occidente",1,35,35,35,35],[2027,"Pagado","Centro Occidente",2,131,67,47,0],[2027,"ATL+BTL","Cundinamarca Boyacá",1,58,58,58,58],[2027,"ATL+BTL","Cundinamarca Boyacá",2,174,90,77,0],[2027,"Acciones en Territorio","Cundinamarca Boyacá",1,247,247,247,247],[2027,"Acciones en Territorio","Cundinamarca Boyacá",2,593,260,218,0],[2027,"Cosecha","Cundinamarca Boyacá",1,56,56,56,56],[2027,"Cosecha","Cundinamarca Boyacá",2,76,73,60,0],[2027,"Orgánico","Cundinamarca Boyacá",1,133,133,133,133],[2027,"Orgánico","Cundinamarca Boyacá",2,252,143,120,0],[2027,"Otros","Cundinamarca Boyacá",1,6,6,6,6],[2027,"Otros","Cundinamarca Boyacá",2,13,12,11,0],[2027,"Pagado","Cundinamarca Boyacá",1,116,116,116,116],[2027,"Pagado","Cundinamarca Boyacá",2,275,138,110,0],[2027,"ATL+BTL","Orinoquía Amazonía",1,5,5,5,5],[2027,"ATL+BTL","Orinoquía Amazonía",2,42,20,18,0],[2027,"Acciones en Territorio","Orinoquía Amazonía",1,126,126,126,126],[2027,"Acciones en Territorio","Orinoquía Amazonía",2,380,233,168,0],[2027,"Cosecha","Orinoquía Amazonía",1,25,25,25,25],[2027,"Cosecha","Orinoquía Amazonía",2,51,42,33,0],[2027,"Orgánico","Orinoquía Amazonía",1,46,46,46,46],[2027,"Orgánico","Orinoquía Amazonía",2,116,64,49,0],[2027,"Otros","Orinoquía Amazonía",1,7,7,7,7],[2027,"Otros","Orinoquía Amazonía",2,11,7,7,0],[2027,"Pagado","Orinoquía Amazonía",1,30,30,30,30],[2027,"Pagado","Orinoquía Amazonía",2,137,53,39,0],[2027,"ATL+BTL","Santanderes",1,40,40,40,40],[2027,"ATL+BTL","Santanderes",2,88,50,39,0],[2027,"Acciones en Territorio","Santanderes",1,162,162,162,162],[2027,"Acciones en Territorio","Santanderes",2,375,170,151,0],[2027,"Cosecha","Santanderes",1,39,39,39,39],[2027,"Cosecha","Santanderes",2,53,49,43,0],[2027,"Orgánico","Santanderes",1,48,48,48,48],[2027,"Orgánico","Santanderes",2,100,62,42,0],[2027,"Otros","Santanderes",1,2,2,2,2],[2027,"Otros","Santanderes",2,7,5,3,0],[2027,"Pagado","Santanderes",1,57,57,57,57],[2027,"Pagado","Santanderes",2,148,69,50,0],[2027,"ATL+BTL","Sin rectoría",3,327,0,0,0],[2027,"Acciones en Territorio","Sin rectoría",3,44666,157,0,0],[2027,"Orgánico","Sin rectoría",3,7868,0,0,0],[2027,"Otros","Sin rectoría",3,1936,154,0,0],[2027,"Pagado","Sin rectoría",3,86118,0,0,0],[2027,"ATL+BTL","Tolima Huila",1,11,11,11,11],[2027,"ATL+BTL","Tolima Huila",2,43,24,15,0],[2027,"Acciones en Territorio","Tolima Huila",1,227,227,227,227],[2027,"Acciones en Territorio","Tolima Huila",2,446,192,160,0],[2027,"Cosecha","Tolima Huila",1,21,21,21,21],[2027,"Cosecha","Tolima Huila",2,46,44,37,0],[2027,"Orgánico","Tolima Huila",1,62,62,62,62],[2027,"Orgánico","Tolima Huila",2,96,64,50,0],[2027,"Otros","Tolima Huila",1,4,4,4,4],[2027,"Otros","Tolima Huila",2,5,5,0,0],[2027,"Pagado","Tolima Huila",1,40,40,40,40],[2027,"Pagado","Tolima Huila",2,108,55,40,0]]}};
 (function(){
 'use strict';
 const CFG = DATA.cfg, ST = ['l','i','a','m'], STN = {l:'Leads',i:'Inscritos',a:'Admitidos',m:'Matriculados'};
 const MK = DATA.mk.rows.map(r=>({y:r[0],tipo:r[1],per:r[2],seg:r[3],l:r[4],i:r[5],a:r[6],m:r[7]}));
+const RK = ((DATA.rk||{}).rows||[]).map(r=>({y:r[0],tipo:r[1],rect:r[2],fuente:r[3],l:r[4],i:r[5],a:r[6],m:r[7]}));
 const CO = DATA.co.rows.map(r=>({y:r[0],per:r[1],gestor:r[2],f:r[3],l:r[4],i:r[5],a:r[6],m:r[7]}));
 const S = {y: Math.max(...DATA.meta.anios), aj: !!(CFG.reparto_base && CFG.reparto_base.activo)};
 const PAL = {'Pagado':'#1f56c2','Orgánico':'#0f9d84','Cosecha':'#7b5cd6','Acciones en Territorio':'#e89b00','ATL+BTL':'#e0533a','Otros':'#8a97ab'};
@@ -658,6 +697,17 @@ function build(){
     </div></section>`;
   }
 
+  /* 6b · por rectoría */
+  const rkTipos=[...new Set(RK.filter(r=>r.y===S.y||r.y===yb).map(r=>r.tipo))].sort((a,b)=>((ord.indexOf(a)+1)||99)-((ord.indexOf(b)+1)||99));
+  if(RK.some(r=>r.y===S.y)){
+    secs.push(['rectorias','Por rectoría']);
+    h += `<section class="chap" id="rectorias"><div class="wrap">
+      <div class="chap-head"><div><div class="tag rv" style="background:#0b2a5b">Marketing · Rectorías</div><h3 class="rv d1">Funnel de Marketing por rectoría</h3><p class="say rv d2" data-rksay></p></div>
+      <div class="pillbox rv d2"><div class="pills rk-pills"><button class="on" data-t="" style="background:#0b2a5b">Total</button>${rkTipos.map(t=>`<button data-t="${esc(t)}">${esc(corto(t))}</button>`).join('')}</div></div></div>
+      <div class="panel big rv d2"><div class="rk-wrap" id="rkBody"></div></div>
+    </div></section>`;
+  }
+
   /* 7 · comercial */
   secs.push(['comercial','Comercial']);
   const coDefs=(CFG.funnels_comercial||[]).filter(d=>!d.asignado);
@@ -682,7 +732,40 @@ function build(){
   el.querySelectorAll('.panel[data-origen]:not([data-nopills])').forEach(pn=>{ const sec=pn.closest('section'); fillPanel(pn,''); sec.querySelectorAll('.pills button').forEach(b=>b.onclick=()=>{
     sec.querySelectorAll('.pills button').forEach(x=>{x.classList.toggle('on',x===b); x.style.background=x===b?pn.dataset.color:'';}); fillPanel(pn,b.dataset.seg); }); });
   el.querySelectorAll('.tw,.pano').forEach(go);
+  const rs=document.getElementById('rectorias');
+  if(rs){ rs.querySelectorAll('.rk-pills button').forEach(b=>b.onclick=()=>{ rs.querySelectorAll('.rk-pills button').forEach(x=>{x.classList.toggle('on',x===b); x.style.background=x===b?'#0b2a5b':'';}); RKS.t=b.dataset.t; fillRect(); }); fillRect(); }
   observe();
+}
+const RKS={t:'', k:'m'};
+const esSin = k => /^sin rector/i.test(k);
+const z4 = () => ({l:0,i:0,a:0,m:0});
+function rkAgg(pred, byTipo){ const yb=S.y-1, acc={};
+  RK.forEach(r=>{ if(!pred(r)||(r.y!==S.y&&r.y!==yb)) return; const k=byTipo?r.rect+'\u0001'+r.tipo:r.rect; const o=acc[k]||(acc[k]={c:z4(),p:z4()}); ST.forEach(s=>(r.y===S.y?o.c:o.p)[s]+=r[s]); });
+  return acc; }
+function fillRect(){
+  const yb=S.y-1, body=document.getElementById('rkBody'); if(!body) return;
+  const pr=r=>!RKS.t||r.tipo===RKS.t, acc={};
+  RK.forEach(r=>{ if(!pr(r)||(r.y!==S.y&&r.y!==yb)) return; const o=acc[r.rect]||(acc[r.rect]={c:{l:0,i:0,a:0,m:0},p:{l:0,i:0,a:0,m:0}}); ST.forEach(k=>(r.y===S.y?o.c:o.p)[k]+=r[k]); });
+  const sinK=Object.keys(acc).filter(k=>/^sin rector/i.test(k)), names=Object.keys(acc).filter(k=>!sinK.includes(k));
+  const T={c:{l:0,i:0,a:0,m:0},p:{l:0,i:0,a:0,m:0}}; Object.values(acc).forEach(o=>ST.forEach(k=>{T.c[k]+=o.c[k];T.p[k]+=o.p[k];}));
+  const sin={c:{l:0,i:0,a:0,m:0},p:{l:0,i:0,a:0,m:0}}; sinK.forEach(k=>ST.forEach(s=>{sin.c[s]+=acc[k].c[s];sin.p[s]+=acc[k].p[s];}));
+  const key=o=>RKS.k==='e'?(o.c.i?o.c.m/o.c.i:0):o.c[RKS.k];
+  names.sort((a,b)=>key(acc[b])-key(acc[a])||a.localeCompare(b));
+  const mxM=Math.max(1,...names.map(n=>acc[n].c.m));
+  const cell=(c,p)=>{ const v=dv(c,p); return `<td><b>${N(c)}</b><small class="${cls(v)}">${p?D(v*100)+'%':'–'}</small></td>`; };
+  const row=(nm,o,cl='')=>{ const ci=o.c.i?o.c.m/o.c.i:NaN, pi=o.p.i?o.p.m/o.p.i:NaN, sh=T.c.m?o.c.m/T.c.m:0;
+    return `<tr class="${cl}"><td class="nm">${esc(nm)}</td>${ST.map(k=>cell(o.c[k],o.p[k])).join('')}
+      <td><b>${isFinite(ci)?P(ci):'–'}</b><small class="${cls(ci-pi)}">${isFinite(ci)&&isFinite(pi)?D((ci-pi)*100)+' pp':'–'}</small></td>
+      <td style="min-width:120px"><b>${P(sh)}</b>${cl?'':`<div class="rkbar" data-w="${o.c.m/mxM*100}" style="width:0"></div>`}</td></tr>`; };
+  const th=(k,t)=>`<th class="sort${RKS.k===k?' on':''}" data-k="${k}">${t}${RKS.k===k?' ↓':''}</th>`;
+  body.innerHTML = `<table class="rk"><thead><tr><th>Rectoría</th>${th('l','Leads')}${th('i','Inscritos')}${th('a','Admitidos')}${th('m','Matriculados')}${th('e','Inscrito → matrícula')}<th>% de las matrículas</th></tr></thead><tbody>
+    ${names.map(n=>row(n,acc[n])).join('')}
+    ${sinK.length?row('Sin rectoría (solo lead)',sin,'sin'):''}
+    ${row('Total',T,'tot')}</tbody></table>`;
+  body.querySelectorAll('th.sort').forEach(t=>t.onclick=()=>{RKS.k=t.dataset.k; fillRect();});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>grow(body)));
+  const sy=document.querySelector('[data-rksay]'), cob=T.c.l?1-sin.c.l/T.c.l:0, top=names.slice().sort((a,b)=>acc[b].c.m-acc[a].c.m)[0];
+  if(sy) sy.innerHTML = `${RKS.t?esc(corto(RKS.t))+' · ':''}${N(T.c.m)} matriculados en ${S.y} en ${names.length} rectorías. El ${P(cob,0)} de los leads (${N(T.c.l-sin.c.l)} de ${N(T.c.l)}) tiene rectoría por solicitud o matrícula${top?`; la de más matriculados es ${esc(top)} (${N(acc[top].c.m)})`:''}.`;
 }
 function fillPanel(pn, seg){
   const def=JSON.parse(pn.dataset.def), r=calc(pn.dataset.origen, def, seg||null), c=r.cur, p=r.prev, cc=conv(c), cp=conv(p), yb=S.y-1;
@@ -705,6 +788,64 @@ function count(el){
   const step = t => { const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); el.textContent=fmt(v*e); if(k<1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
+/* ---------- hoja 2 · rectorías ---------- */
+const H2={t:'', r:null};
+const RATES=[['li','Lead → Inscrito',o=>o.l?o.i/o.l:NaN],['ia','Inscrito → Admitido',o=>o.i?o.a/o.i:NaN],['am','Admitido → Matrícula',o=>o.a?o.m/o.a:NaN],['im','Inscrito → Matrícula',o=>o.i?o.m/o.i:NaN],['lm','End to end',o=>o.l?o.m/o.l:NaN]];
+function buildH2(){
+  const el=document.getElementById('hoja2'), yb=S.y-1, ord=CFG.orden_canales||[];
+  const tipos=[...new Set(RK.filter(r=>r.y===S.y||r.y===yb).map(r=>r.tipo))].sort((a,b)=>((ord.indexOf(a)+1)||99)-((ord.indexOf(b)+1)||99));
+  const tot=rkAgg(()=>true), rects=Object.keys(tot).filter(n=>!esSin(n)&&tot[n].c.m+tot[n].c.i>0).sort((a,b)=>tot[b].c.m-tot[a].c.m);
+  if(!H2.r||!rects.includes(H2.r)) H2.r=rects.find(n=>/caribe/i.test(n))||rects[0];
+  el.innerHTML = `<section class="chap"><div class="wrap">
+      <div class="chap-head"><div><div class="tag" style="background:#0b2a5b">Marketing · Rectorías · ${S.y} vs ${yb}</div><h3>Comparación entre rectorías</h3><p class="say" id="h2say"></p></div>
+      <div class="pillbox"><div class="pills h2-tipos"><button class="on" data-t="" style="background:#0b2a5b">Total</button>${tipos.map(t=>`<button data-t="${esc(t)}">${esc(corto(t))}</button>`).join('')}</div></div></div>
+      <div class="rk-wrap" id="hmBody"></div>
+      <div class="hm-leg">Por debajo del total <i></i> Por encima del total</div>
+    </div></section>
+    <section class="chap"><div class="wrap">
+      <div class="chap-head"><div><div class="tag" style="background:#0b2a5b">Composición por tipo de funnel</div><h3><select class="cmp-sel" id="h2rect">${rects.map(n=>`<option${n===H2.r?' selected':''}>${esc(n)}</option>`).join('')}</select></h3><p class="say" id="cmpsay"></p></div></div>
+      <div id="cmpBody"></div>
+    </div></section>`;
+  el.querySelectorAll('.h2-tipos button').forEach(b=>b.onclick=()=>{ el.querySelectorAll('.h2-tipos button').forEach(x=>{x.classList.toggle('on',x===b); x.style.background=x===b?'#0b2a5b':'';}); H2.t=b.dataset.t; fillHeat(); });
+  document.getElementById('h2rect').onchange=e=>{ H2.r=e.target.value; fillComp(); };
+  fillHeat(); fillComp();
+}
+function fillHeat(){
+  const yb=S.y-1, acc=rkAgg(r=>!H2.t||r.tipo===H2.t);
+  const rects=Object.keys(acc).filter(n=>!esSin(n)&&acc[n].c.i+acc[n].c.m>0).sort((a,b)=>acc[b].c.m-acc[a].c.m);
+  const T={c:z4(),p:z4()}; rects.forEach(n=>ST.forEach(s=>{T.c[s]+=acc[n].c[s]; T.p[s]+=acc[n].p[s];}));
+  const spread={}; RATES.forEach(([k,,f])=>{ const t=f(T.c); spread[k]=Math.max(1e-9,...rects.map(n=>{const v=f(acc[n].c); return isFinite(v)&&isFinite(t)?Math.abs(v-t):0;})); });
+  const cell=(k,f,o,isTot)=>{ const v=f(o.c), p=f(o.p), t=f(T.c); let bg='#f3f6fa';
+    if(!isTot&&isFinite(v)&&isFinite(t)){ const x=Math.max(-1,Math.min(1,(v-t)/spread[k])); bg=x>=0?`rgba(15,138,108,${(.08+.5*x).toFixed(3)})`:`rgba(192,57,43,${(.08+.5*-x).toFixed(3)})`; }
+    const d=isFinite(v)&&isFinite(p)?(v-p)*100:NaN;
+    return `<td style="background:${bg}"><b>${isFinite(v)?P(v):'–'}</b><small>${isFinite(d)?D(d)+' pp':'–'}</small></td>`; };
+  const row=(n,o,isTot)=>`<tr class="${isTot?'tot':''}"><td class="nm">${esc(n)}</td><td class="vol"><b>${N(o.c.i)}</b><small>${yb}: ${N(o.p.i)}</small></td><td class="vol"><b>${N(o.c.m)}</b><small>${yb}: ${N(o.p.m)}</small></td>${RATES.map(([k,,f])=>cell(k,f,o,isTot)).join('')}</tr>`;
+  document.getElementById('hmBody').innerHTML = `<table class="hm"><thead><tr><th>Rectoría</th><th style="text-align:right">Inscritos</th><th style="text-align:right">Matriculados</th>${RATES.map(r=>`<th>${r[1]}</th>`).join('')}</tr></thead><tbody>
+    ${rects.map(n=>row(n,acc[n],false)).join('')}${row('Total',T,true)}</tbody></table>`;
+  document.getElementById('h2say').innerHTML = `${H2.t?esc(corto(H2.t))+' · ':''}Tasas de conversión por etapa de cada rectoría en ${S.y} y su cambio en puntos frente a ${yb}. El color compara cada tasa con la del total.`;
+}
+function fillComp(){
+  const yb=S.y-1, ord=CFG.orden_canales||[], acc=rkAgg(r=>r.rect===H2.r,true);
+  const tipos=Object.keys(acc).map(k=>k.split('\u0001')[1]).sort((a,b)=>((ord.indexOf(a)+1)||99)-((ord.indexOf(b)+1)||99));
+  const g=t=>acc[H2.r+'\u0001'+t], T={c:z4(),p:z4()}; tipos.forEach(t=>ST.forEach(s=>{T.c[s]+=g(t).c[s]; T.p[s]+=g(t).p[s];}));
+  const bar=(yr,k,old)=>`<div class="bar2${old?' old':''}">${tipos.map(t=>{ const v=g(t)[yr][k], sh=T[yr][k]?v/T[yr][k]:0; return sh>0?`<span style="flex-grow:${sh};flex-basis:0;background:${colorOf(t)}" title="${esc(corto(t))}: ${N(v)} (${P(sh)})">${!old&&sh>=.07?P(sh,0):''}</span>`:''; }).join('')}</div>`;
+  const stk=ST.map(k=>`<div class="lb">${STN[k]}<small>${N(T.c[k])} · ${yb}: ${N(T.p[k])}</small></div><div>${bar('c',k)}${bar('p',k,true)}</div>`).join('');
+  const td=(c,p)=>`<td><b>${N(c)}</b><small class="${cls(dv(c,p))}">${p?D(dv(c,p)*100)+'%':'–'}</small></td>`;
+  const rw=(nm,o,col,isTot)=>{ const sh=T.c.m?o.c.m/T.c.m:0, ci=o.c.i?o.c.m/o.c.i:NaN, pi=o.p.i?o.p.m/o.p.i:NaN;
+    return `<tr class="${isTot?'tot':''}"><td class="nm">${col?`<i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${col};margin-right:8px"></i>`:''}${esc(nm)}</td>${ST.map(k=>td(o.c[k],o.p[k])).join('')}
+      <td><b>${isFinite(ci)?P(ci):'–'}</b><small class="${cls(ci-pi)}">${isFinite(ci)&&isFinite(pi)?D((ci-pi)*100)+' pp':'–'}</small></td><td><b>${P(sh)}</b></td></tr>`; };
+  document.getElementById('cmpBody').innerHTML = `<div class="stk-leg">${tipos.map(t=>`<span><i style="background:${colorOf(t)}"></i>${esc(corto(t))}</span>`).join('')}<span style="color:var(--muted)">Barra delgada: ${yb}</span></div>
+    <div class="stk">${stk}</div>
+    <div class="rk-wrap"><table class="rk"><thead><tr><th>Tipo de funnel</th><th>Leads</th><th>Inscritos</th><th>Admitidos</th><th>Matriculados</th><th>Inscrito → matrícula</th><th>% de las matrículas</th></tr></thead><tbody>
+    ${tipos.map(t=>rw(corto(t),g(t),colorOf(t))).join('')}${rw('Total '+H2.r,T,'',true)}</tbody></table></div>`;
+  document.getElementById('cmpsay').innerHTML = `Participación de cada tipo de funnel en cada etapa de ${esc(H2.r)}, ${S.y} frente a ${yb}.`;
+}
+function verHoja(n){ const h2=n==='2';
+  document.getElementById('story').style.display=h2?'none':''; document.getElementById('hoja2').style.display=h2?'':'none';
+  document.getElementById('dots').style.display=h2?'none':''; document.getElementById('gAjuste').style.visibility=h2?'hidden':'';
+  document.querySelectorAll('#fHoja button').forEach(b=>b.classList.toggle('on',b.dataset.h===n)); scrollTo(0,0); if(h2) buildH2(); else onScroll(); }
+document.querySelectorAll('#fHoja button').forEach(b=>b.onclick=()=>verHoja(b.dataset.h));
+if(!RK.length) document.getElementById('gHoja').style.display='none';
 let io;
 function observe(){
   if(io) io.disconnect();
@@ -730,7 +871,7 @@ const sel=document.getElementById('fAnio');
 DATA.meta.anios.filter(y=>DATA.meta.anios.includes(y-1)).sort((a,b)=>b-a).forEach(y=>sel.add(new Option(`${y} vs ${y-1}`,y)));
 if(!sel.options.length) DATA.meta.anios.forEach(y=>sel.add(new Option(y,y)));
 sel.value=S.y;
-function refresh(){ const rb=CFG.reparto_base; document.getElementById('gAjuste').style.display = rb&&rb.activo&&rb.anio_base===S.y-1?'':'none'; build(); onScroll(); }
+function refresh(){ const rb=CFG.reparto_base; document.getElementById('gAjuste').style.display = rb&&rb.activo&&rb.anio_base===S.y-1?'':'none'; build(); onScroll(); if(document.getElementById('hoja2').style.display!=='none') buildH2(); }
 sel.onchange=()=>{S.y=+sel.value; refresh();};
 document.querySelectorAll('#fAjuste button').forEach(b=>b.onclick=()=>{S.aj=b.dataset.v==='1'; document.querySelectorAll('#fAjuste button').forEach(x=>x.classList.toggle('on',x===b)); refresh();});
 document.getElementById('metaGen').textContent='· actualizado '+DATA.meta.generado.replace('T',' ').slice(0,16);
