@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T11:58:35-05:00",
+ "actualizado": "2026-12-17T12:01:24-05:00",
  "archivos": {
   "Analisis_Contactabilidad_SENA.html": {
    "bytes": 160271,
@@ -8,6 +8,10 @@
   "Avance_Mercadeo_y_Experiencia_2026_Visor_VGME.html": {
    "bytes": 727090,
    "publicado": "2026-11-27T09:09:22-05:00"
+  },
+  "Cohortes_VGME.html": {
+   "bytes": 631816,
+   "publicado": "2026-12-17T12:01:24-05:00"
   },
   "Consulta_Referidos.html": {
    "bytes": 1261969,
